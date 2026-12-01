@@ -31,4 +31,4 @@ services:
     build:
       context: ./infrastructure/keycloak
       args:
-        KEYCLOAK_URL=http://keycloak:8080
+        KEYCLOAK_URL: http://keycloak:8080
