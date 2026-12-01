@@ -1,8 +1,7 @@
 name: Cucumber Tests
 permissions:
   contents: read
-  pacakges: write
-  
+
 on:
   pull_request:
     branches:
