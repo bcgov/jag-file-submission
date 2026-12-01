@@ -4,16 +4,31 @@ services:
   ###                                 EFILING FRONTEND                                      ###
   #############################################################################################
   efiling-frontend:
-    image: docker.pkg.github.com/bcgov/jag-file-submission/efiling-frontend:demo
+    image: efiling-frontend:demo
+    build:
+      context: ./src/frontend/efiling-frontend
 
   #############################################################################################
   ###                           Efiling api backend app                                     ###
   #############################################################################################
   efiling-api:
-    image: docker.pkg.github.com/bcgov/jag-file-submission/efiling-api:demo
+    image: efiling-api:demo
+    build:
+      context: ./src/backend
+      dockerfile: Dockerfile.efiling-api
+      args:
+        SERVICE_NAME: efiling-api
+        MVN_PROFILE: efiling-api-demo
+        SKIP_TESTS: "true"
+        STARTERS_V: "v1.0.5"
+    
 
   # #############################################################################################
   # ###                                        KEYCLOAK Config                                ###
   # #############################################################################################
   keycloak-config:
-    image: docker.pkg.github.com/bcgov/jag-file-submission/keycloak-config:demo
+    image: keycloak-config:demo
+    build:
+      context: ./infrastructure/keycloak
+      args:
+        KEYCLOAK_URL: http://keycloak:8080
