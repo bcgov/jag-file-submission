@@ -3,11 +3,6 @@ FROM node:18-alpine AS build
 
 WORKDIR /app
 
-# The lockfile pins @bcgov/bootstrap-theme and @csstools/normalize.css as git+ssh:// URLs.
-# There is no SSH key in the build, so install git and rewrite those URLs to https.
-RUN apk add --no-cache git \
-    && git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
-
 COPY ./package.json ./package-lock.json ./.npmrc ./
 
 # No --omit=dev / NODE_ENV=production here: next.config.js needs devDependencies

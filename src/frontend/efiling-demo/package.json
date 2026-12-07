@@ -6,8 +6,8 @@
   "dependencies": {
     "@babel/core": "^7.16.0",
     "@babel/preset-react": "^7.13.13",
-    "@bcgov/bootstrap-theme": "github:bcgov/bootstrap-theme",
-    "@csstools/normalize.css": "csstools/normalize.css",
+    "@bcgov/bootstrap-theme": "https://codeload.github.com/bcgov/bootstrap-theme/tar.gz/9aed1f78d6550c2f926671e4e47fd4487bd0e218",
+    "@csstools/normalize.css": "^12.1.1",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.3",
     "@svgr/webpack": "^5.5.0",
     "axios": "^0.30.3",
@@ -87,6 +87,7 @@
     "precommit": "pretty-quick --staged"
   },
   "overrides": {
+    "@bcgov/bootstrap-theme": "https://codeload.github.com/bcgov/bootstrap-theme/tar.gz/9aed1f78d6550c2f926671e4e47fd4487bd0e218",
     "form-data": "4.0.4",
     "immer": "9.0.6",
     "trim": "0.0.3",
