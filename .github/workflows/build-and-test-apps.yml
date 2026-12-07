@@ -41,6 +41,10 @@ jobs:
       - name: Run npm build - eFiling Frontend
         run: npm run build --prefix src/frontend/efiling-frontend
 
+      # The demo lockfile pins two GitHub deps as git+ssh://; there is no SSH key on the runner
+      - name: Use https for GitHub dependencies
+        run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+
       # Run npm ci - eFiling Demo (admin)
       - name: Run npm ci - eFiling Demo
         run: npm ci --prefix src/frontend/efiling-demo
