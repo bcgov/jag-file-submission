@@ -4,12 +4,7 @@ module.exports = {
     es6: true,
     jest: true,
   },
-  extends: [
-    "next/core-web-vitals",
-    "plugin:react/recommended",
-    "airbnb",
-    "prettier",
-  ],
+  extends: ["plugin:react/recommended", "airbnb", "prettier"],
   globals: {
     Atomics: "readonly",
     SharedArrayBuffer: "readonly",
@@ -18,7 +13,7 @@ module.exports = {
     ecmaFeatures: {
       jsx: true,
     },
-    ecmaVersion: 2018,
+    ecmaVersion: 2022,
     sourceType: "module",
   },
   plugins: ["prettier"],
