@@ -12,8 +12,12 @@ export default function Document() {
         <link rel="icon" href={`${BASE_PATH}/favicon.ico`} />
         <meta name="theme-color" content="#000000" />
         <link rel="manifest" href={`${BASE_PATH}/manifest.json`} />
-        {/* Runtime env injection for container/OpenShift deployments (env.sh) */}
-        <script src={`${BASE_PATH}/env-config.js`} />
+        {/* Runtime env injection for container/OpenShift deployments (env.sh).
+            env-config.js only exists in the built image, so `next dev` would 404;
+            in dev window.env stays undefined and .env.development is used. */}
+        {process.env.NODE_ENV === "production" && (
+          <script src={`${BASE_PATH}/env-config.js`} />
+        )}
         <script src="https://libs.na.bambora.com/customcheckout/1/customcheckout.js" />
         <title>E-File submission</title>
       </Head>
