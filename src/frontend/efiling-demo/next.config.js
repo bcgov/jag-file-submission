@@ -3,6 +3,8 @@ const webpack = require("webpack");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Lint runs as its own step (`npm run lint`, CI); do not let lint findings fail the image build.
+  eslint: { ignoreDuringBuilds: true },
   // Static export — produces out/ directory served by nginx (same pattern as CRA build/)
   output: "export",
   // Treat shared-components as first-party so its CSS imports (react-datepicker)

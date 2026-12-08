@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  yarn:
+  npm:
     env:
       FILE_COUNTER: 0
       ACTION_DEBUG: true
@@ -17,11 +17,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Printing node and yarn versions
-        run: node --version && npm --version && yarn --version
-      # Figure out where yarn is caching things
-      - name: Yarn Cache
-        run: yarn cache dir
+      - name: Printing node and npm versions
+        run: node --version && npm --version
+
+      # Cache the npm download cache (~/.npm), keyed on both lockfiles
+      - name: Cache npm downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('src/frontend/efiling-frontend/package-lock.json', 'src/frontend/efiling-demo/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
 
       # Run npm ci - eFiling Frontend
       - name: Run npm ci - eFiling Frontend
@@ -35,31 +41,21 @@ jobs:
       - name: Run npm build - eFiling Frontend
         run: npm run build --prefix src/frontend/efiling-frontend
 
-      # Run Yarn Install - eFiling Demo
-      - name: Run Yarn Install - eFiling Demo
-        run: yarn --cwd src/frontend/efiling-demo install
+      # Run npm ci - eFiling Demo (admin)
+      - name: Run npm ci - eFiling Demo
+        run: npm ci --prefix src/frontend/efiling-demo
 
       # Run lint - eFiling Demo
       - name: Run lint - eFiling Demo
-        run: yarn --cwd src/frontend/efiling-demo run lint
+        run: npm run lint --prefix src/frontend/efiling-demo
 
-      # Yarn Coverage - eFiling Demo
-      - name: Run Yarn Coverage - eFiling Demo
-        run: yarn --cwd /home/runner/work/jag-file-submission/jag-file-submission/src/frontend/efiling-demo coverage
+      # npm Coverage - eFiling Demo
+      - name: Run npm Coverage - eFiling Demo
+        run: npm run coverage --prefix src/frontend/efiling-demo
 
-      # Implement Caching Action for Yarn Project
-      - name: Cache node modules
-        uses: actions/cache@v4
-        env:
-          cache-name: cache-node-modules
-        with:
-          # YARN cache files are stored in `/home/runner/.cache/yarn/v6` on git actions
-          path: /home/runner/.cache/yarn/v6
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
+      # Next.js static export build - eFiling Demo
+      - name: Run npm build - eFiling Demo
+        run: npm run build --prefix src/frontend/efiling-demo
 
   spring-boot:
     name: Build and Test Java
