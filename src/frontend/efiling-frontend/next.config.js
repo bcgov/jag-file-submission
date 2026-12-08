@@ -2,6 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   basePath: "/efilinghub",
+  // shared-components' Header builds its logo URLs from process.env.PUBLIC_URL (a CRA
+  // convention). Next does not define it, so without this the logo resolves to
+  // "undefined/images/...". Keep in sync with basePath.
+  env: { PUBLIC_URL: "/efilinghub" },
   output: "export",
   transpilePackages: ["shared-components"],
   eslint: { ignoreDuringBuilds: true },
