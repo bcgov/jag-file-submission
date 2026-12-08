@@ -1,5 +1,8 @@
 name: Build Efiling Frontend Image and Push to Openshift Registry
-
+permissions:
+  actions: read
+  contents: read
+  security-events: write
 on:
   push:
     branches: [main]
