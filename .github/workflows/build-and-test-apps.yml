@@ -70,7 +70,7 @@ jobs:
         with:
           repository: bcgov/spring-boot-starters
           path: spring-boot-starters
-          ref: v1.0.5
+          ref: v1.0.6
           
       # Setup Java Environment
       - name: Set up JDK 17

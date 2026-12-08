@@ -20,7 +20,7 @@ services:
         SERVICE_NAME: efiling-api
         MVN_PROFILE: efiling-api-demo
         SKIP_TESTS: "true"
-        STARTERS_V: "v1.0.5"
+        STARTERS_V: "v1.0.6"
     
 
   # #############################################################################################

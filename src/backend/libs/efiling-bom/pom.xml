@@ -9,7 +9,7 @@
 
     <properties>
         <log4j2.version>2.17.1</log4j2.version>
-        <ca.bc.gov.open.version>1.0.5</ca.bc.gov.open.version>
+        <ca.bc.gov.open.version>1.0.6</ca.bc.gov.open.version>
         <com.brsanthu.version>2.2</com.brsanthu.version>
         <com.fasterxml.jackson.core.version>2.21.7</com.fasterxml.jackson.core.version>
         <com.fasterxml.jackson.annotation.version>2.21</com.fasterxml.jackson.annotation.version>
