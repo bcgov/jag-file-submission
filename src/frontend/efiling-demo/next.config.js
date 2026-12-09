@@ -3,6 +3,9 @@ const webpack = require("webpack");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // shared-components' Header builds its logo URLs from process.env.PUBLIC_URL (a CRA
+  // convention). Next does not define it; the demo is served from the site root.
+  env: { PUBLIC_URL: "" },
   // Lint runs as its own step (`npm run lint`, CI); do not let lint findings fail the image build.
   eslint: { ignoreDuringBuilds: true },
   // Static export — produces out/ directory served by nginx (same pattern as CRA build/)
