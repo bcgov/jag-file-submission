@@ -9,7 +9,7 @@
     "@bcgov/bootstrap-theme": "https://codeload.github.com/bcgov/bootstrap-theme/tar.gz/9aed1f78d6550c2f926671e4e47fd4487bd0e218",
     "ajv": "^8.20.0",
     "assert": "^2.0.0",
-    "axios": "^0.34.0",
+    "axios": "^0.36.0",
     "axios-auth-refresh": "^2.2.8",
     "babel-jest": "^27.4.2",
     "babel-plugin-transform-export-extensions": "^6.22.0",
